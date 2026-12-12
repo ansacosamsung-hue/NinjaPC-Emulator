@@ -32,14 +32,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Aceitar licenças
-        run: yes | sdkmanager --licenses || true
-
       - name: Instalar NDK e CMake
-        run: sdkmanager "cmake;3.22.1" "ndk;27.0.12077973"
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "cmake;3.22.1" "ndk;27.0.12077973"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
