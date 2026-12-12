@@ -13,7 +13,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Preparar submódulos (OpenXR e SDL2)
+        run: |
+          git submodule update --init --depth=1 app/src/main/cpp/OpenXR-SDK
+
+          SDL_SHA=$(git ls-tree HEAD app/src/main/cpp/sdl2 | awk '{print $3}')
+          echo "Commit do sdl2: $SDL_SHA"
+          rm -rf app/src/main/cpp/sdl2
+          git clone https://github.com/libsdl-org/SDL.git app/src/main/cpp/sdl2
+          cd app/src/main/cpp/sdl2
+          git checkout "$SDL_SHA" || git checkout release-2.30.8
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
